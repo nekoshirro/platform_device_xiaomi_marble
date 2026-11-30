@@ -84,19 +84,14 @@ void NonUiNotifier::notify() {
         pollfds[i].events = POLLPRI;
     }
 
-    while (mActive) {
-        int rc = poll(pollfds, paths.size(), 500);
-        if (rc < 0) {
-            LOG(ERROR) << "failed to poll, err: " << rc;
-            continue;
-        }
-        if (rc == 0) {
-            continue;
-        }
-
+    // Read every node, even once one is enabled: an unread sysfs node
+    // keeps its event pending and poll() returns at once forever.
+    auto syncState = [&]() {
         bool enabled = false;
         for (size_t i = 0; i < paths.size(); ++i) {
-            enabled = enabled || readBool(pollfds[i].fd);
+            if (readBool(pollfds[i].fd)) {
+                enabled = true;
+            }
         }
         if (enabled) {
             res = mQueue->enableSensor(mSensorHandle, 20000 /* sample period */, 0 /* latency */);
@@ -109,5 +104,22 @@ void NonUiNotifier::notify() {
                 LOG(DEBUG) << "failed to disable sensor";
             }
         }
+    };
+
+    // Sync once before polling so xiaomi.sensor.nonui matches the current
+    // gesture state at boot and no stale POLLPRI event stays pending.
+    syncState();
+
+    while (mActive) {
+        int rc = poll(pollfds, paths.size(), 500);
+        if (rc < 0) {
+            LOG(ERROR) << "failed to poll, err: " << rc;
+            continue;
+        }
+        if (rc == 0) {
+            continue;
+        }
+
+        syncState();
     }
 }
