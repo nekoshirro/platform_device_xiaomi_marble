@@ -165,8 +165,30 @@ blob_fixups: blob_fixups_user_type = {
             r'\1Target="taro,cape,ukee"\2',
         )
         .regex_replace(
+            r'(Id="0x00001080" Type="(?:1|2|4)" Enable="true"(?: Timeout="80")? Target="taro,cape,ukee" Fps="120"\n'
+            r'            Resources="0x4303C000, 0xA6428, )0x40800000, 1000, 0x40800100, 1000, 0x40800200, 1000,',
+            r'\10x40800000, 1440, 0x40800100, 1132, 0x40800200, 1440,',
+        )
+        .regex_replace(
+            r'(Id="0x00001080" Type="(?:1|2|4)" Enable="true"(?: Timeout="80")? Target="taro,cape,ukee" Fps="120"[\s\S]*?'
+            r'0x40CE0200, 0x0023000A(?:, 0x5FC00000, 0)?)" />',
+            r'\1, 0x4280C000, 324" />',
+        )
+        .regex_replace(
             r'(Id="0x000010B0" Type="0" Enable="true" Timeout="0" )Target="taro,cape"',
             r'\1Target="taro,cape,ukee"',
+        )
+        .regex_replace(
+            r'(        <Config\n'
+            r'            Id="0x000010B0" Type="0" Enable="true" Timeout="0" Target="taro,cape,ukee"\n'
+            r'            Resources="0x40804000, 0xFFF, 0x40804100, 0xFFF, 0x40804200, 0xFFF" />)\n'
+            r'(    </PerfBoost>)',
+            r'\1\n\n'
+            r'    <!-- EXPENSIVE_RENDERING: keep GPU min_freq at 364 MHz during heavy GPU/blur rendering -->\n'
+            r'        <Config\n'
+            r'            Id="0x000010A5" Enable="true" Timeout="0" Target="taro,cape,ukee"\n'
+            r'            Resources="0x4280C000, 364" />\n'
+            r'\2',
         ),
     'vendor/etc/perf/targetsysnodesconfigs.xml': blob_fixup()
         .regex_replace(
@@ -213,6 +235,15 @@ blob_fixups: blob_fixups_user_type = {
         rb'\[%s\] openat: %s xiaomi_sysfs_fd,failed:\[fingerdown\]',
         b'[%s] openat: xiaomi_sysfs_fd,failed:[fingerdown]\x00\x00\x00',
     ),
+    'vendor/lib64/libhdr_tm.so': blob_fixup()
+        .sig_replace(
+            'e0 27 40 b9 e8 23 00 91 bc 7b 00 94',
+            '1f 20 03 d5 1f 20 03 d5 1f 20 03 d5',
+        )
+        .sig_replace(
+            'e8 0f 40 f9 e0 83 c0 3c f3 03 1f 2a a8 0a 00 f9 a0 02 80 3d',
+            'c8 60 86 52 c8 05 a6 72 f3 03 1f 2a a8 7e 00 a9 bf 0a 00 f9',
+        ),
     'vendor/lib64/libqcodec2_core.so': blob_fixup()
         .replace_needed(
             'android.hardware.graphics.common-V5-ndk.so',
