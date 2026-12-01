@@ -133,6 +133,9 @@
     <!-- Enable concurrent restricted + internet connectivity -->
     <bool name="config_wifiMultiStaRestrictedConcurrencyEnabled" translatable="false">true</bool>
 
+    <!-- Enable concurrent Multi-Internet Dual-STA -->
+    <bool name="config_wifiMultiStaMultiInternetConcurrencyEnabled" translatable="false">true</bool>
+
     <!-- Lists each alternate character set per locale language for SSID translation to UTF-8. This
          will translate all SSIDs encoded with the specified character set from the native layer
          into UTF-8 SSIDs. The translated SSIDs are then converted back to the original character
