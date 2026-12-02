@@ -213,5 +213,6 @@ wcd938x_slave_dlkm.ko
 wcd9xxx_dlkm.ko
 wcd_core_dlkm.ko
 wlan_firmware_service.ko
+wonder.ko
 wsa883x_dlkm.ko
 xiaomi_touch.ko
