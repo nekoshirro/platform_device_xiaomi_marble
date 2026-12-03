@@ -267,7 +267,9 @@ void RawLightNotifier::notify() {
             }
         }
 
-        if (poll(&powerStatePoll, 1, 500) < 0) {
+        powerStatePoll.revents = 0;
+        int rc = poll(&powerStatePoll, 1, 500);
+        if (rc < 0 && errno != EINTR) {
             PLOG(ERROR) << "failed to poll " << kPanelPowerState;
         }
     }
