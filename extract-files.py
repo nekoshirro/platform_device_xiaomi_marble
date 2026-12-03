@@ -135,10 +135,10 @@ blob_fixups: blob_fixups_user_type = {
     'vendor/etc/libnfc-nxp.conf': blob_fixup()
         .regex_replace('DEVICE_HOST_WHITE_LIST', 'DEVICE_HOST_ALLOW_LIST'),
     'vendor/etc/media_codecs_ukee.xml': blob_fixup()
-        .regex_replace('.+media_codecs_(google_audio|google_c2|google_telephony|vendor_audio).+\n', '')
+        .regex_replace('.+media_codecs_(google_audio|google_c2|google_telephony|vendor_audio|dolby_audio|dolby_vision).+\n', '')
         .regex_replace(r'(?s)(<MediaCodecs.*?>)', r'\1\n    <Include href="media_codecs_dolby_audio.xml" />\n    <Include href="media_codecs_dolby_vision.xml" />')
         .regex_replace(
-            r'(<MediaCodec name="c2\.qti\.(avc|hevc)\.encoder")',
+            r'(<MediaCodec name="c2\.qti\.(avc|hevc)\.encoder")(?! rank=)',
             r'\1 rank="9999"',
         ),
     'vendor/etc/media_ukee/video_system_specs.json': blob_fixup()
@@ -189,7 +189,7 @@ blob_fixups: blob_fixups_user_type = {
         ),
     'vendor/etc/perf/targetsysnodesconfigs.xml': blob_fixup()
         .regex_replace(
-            r'(\s*<SysNode Idx="0x8" Node="/sys/kernel/msm_performance/parameters/evnt_gplaf_pid" />)',
+            r'(\s*<SysNode Idx="0x8" Node="/sys/kernel/msm_performance/parameters/evnt_gplaf_pid" />)(?!\n\s*<SysNode Idx="0xB")',
             r'\1\n'
             r'        <SysNode Idx="0xB" Node="/sys/kernel/msm_performance/notify/aggr_big_nr" />\n'
             r'        <SysNode Idx="0xC" Node="/sys/kernel/msm_performance/notify/aggr_top_load" />\n'
