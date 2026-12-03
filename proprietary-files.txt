@@ -1313,7 +1313,7 @@ vendor/firmware/a730_zap.mbn
 vendor/firmware/a730_zap.mdt
 
 # Graphics (Vulkan) - from PDX268 ELBE2-1.1.0-REL-260915-1703
-vendor/lib64/hw/vulkan.adreno.so|977aa3028dbbb67f2c15ccb5574e6ed11559df9c|c4b27e8bf97aa8b7fe8ba76ef1e426532420ef46
+vendor/lib64/hw/vulkan.adreno.so|977aa3028dbbb67f2c15ccb5574e6ed11559df9c|8e80b3312c1dff772848ac913e567b0550fc9b2b
 
 # Hotword Enrollment - from diting OS3.0.7.0.VLFMIXM
 product/priv-app/HotwordEnrollmentXGoogleHEXAGON_WIDEBAND/HotwordEnrollmentXGoogleHEXAGON_WIDEBAND.apk|194bbcc27ebad3952294fc3617b2a23db92e767a
