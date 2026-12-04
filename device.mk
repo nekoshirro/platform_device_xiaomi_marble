@@ -176,6 +176,7 @@ PRODUCT_PACKAGES += \
     vendor.lineage.livedisplay-service.sdm
 
 # Dolby
+TARGET_INCLUDES_DolbyVision := true
 $(call inherit-product, hardware/dolby/dolby.mk)
 
 # DRM
