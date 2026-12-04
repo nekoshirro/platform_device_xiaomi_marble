@@ -1,0 +1,3 @@
+# Allow GNSS AIDL HAL to read modem ver_info.txt and baseband property for FW version string
+r_dir_file(vendor_hal_gnss_qti, firmware_file)
+get_prop(vendor_hal_gnss_qti, radio_prop)

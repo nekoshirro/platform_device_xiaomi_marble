@@ -89,34 +89,74 @@ static std::string getVersionString() {
         return version;
     }
 
+    std::string result;
     char value[PROPERTY_VALUE_MAX] = {0};
     property_get("ro.hardware", value, "unknown");
-    version.append(value).append(DELIMITER);
+    result.append(value).append(DELIMITER);
 
+    std::string modemVer;
     std::ifstream in(META_INFO_FILE);
     std::string s;
-    while (getline(in, s)) {
-        std::size_t found = s.find("\"modem\":");
-        if (std::string::npos == found) {
-            continue;
+    bool inModemBlock = false;
+    auto extractQuoted = [](const std::string& line, std::size_t afterPos) -> std::string {
+        std::size_t q1 = line.find('"', afterPos);
+        if (q1 == std::string::npos) {
+            return "";
         }
+        std::size_t q2 = line.find('"', q1 + 1);
+        if (q2 == std::string::npos || q2 <= q1 + 1) {
+            return "";
+        }
+        return line.substr(q1 + 1, q2 - q1 - 1);
+    };
 
-        // skip over space characters after "modem":
-        const char* substr = s.c_str();
-        found += strlen("\"modem\":");
-        while (0 != substr[found] && isspace(substr[found])) {
-            found++;
+    while (getline(in, s)) {
+        if (!inModemBlock) {
+            std::size_t found = s.find("\"modem\":");
+            if (found == std::string::npos) {
+                continue;
+            }
+            found += strlen("\"modem\":");
+            if (s.find('{', found) != std::string::npos) {
+                inModemBlock = true;
+                continue;
+            }
+            modemVer = extractQuoted(s, found);
+            if (!modemVer.empty()) {
+                break;
+            }
+        } else {
+            if (s.find('}') != std::string::npos) {
+                break;
+            }
+            std::size_t found = s.find("\"build_id\":");
+            if (found != std::string::npos) {
+                modemVer = extractQuoted(s, found + strlen("\"build_id\":"));
+                if (!modemVer.empty()) {
+                    break;
+                }
+            }
         }
-        s.erase(0, found + 1);
-        std::size_t end = s.find_last_of("\"");
-        if (std::string::npos != end) {
-            s.erase(s.begin() + end, s.end());
-        }
-        version.append(s).append(DELIMITER);
-        break;
     }
-    LOC_LOGd("version=%s", version.c_str());
-    return version;
+
+    if (modemVer.empty()) {
+        char baseband[PROPERTY_VALUE_MAX] = {0};
+        if (property_get("gsm.version.baseband", baseband, "") > 0) {
+            std::string bb(baseband);
+            std::size_t comma = bb.find(',');
+            if (comma != std::string::npos) {
+                bb.erase(comma);
+            }
+            modemVer = bb;
+        }
+    }
+
+    if (!modemVer.empty()) {
+        result.append(modemVer).append(DELIMITER);
+        version = result;
+    }
+    LOC_LOGd("version=%s", result.c_str());
+    return result;
 }
 
 static void convertGnssSvStatus(const GnssSvNotification& in,
