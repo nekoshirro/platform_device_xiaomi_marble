@@ -249,6 +249,11 @@ PRODUCT_PACKAGES += \
     android.hardware.health-service.qti \
     android.hardware.health-service.qti_recovery
 
+# Offline charger (stock Xiaomi HyperOS animation)
+PRODUCT_PACKAGES += \
+    marble_charger_animation \
+    marble_charger_animation_vendor
+
 # Hotword Enrollement
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/configs/privapp-permissions-hotword.xml:$(TARGET_COPY_OUT_PRODUCT)/etc/permissions/privapp-permissions-hotword.xml
