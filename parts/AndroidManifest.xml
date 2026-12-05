@@ -131,6 +131,26 @@
             android:name=".charge.ChargeBoostService"
             android:exported="false" />
 
+        <!-- Performance Control (PowerTools) -->
+        <activity
+            android:name=".powertools.PerformanceActivity"
+            android:label="@string/powertools_title"
+            android:theme="@style/Theme.SubSettingsBase.Expressive"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="com.android.settings.action.IA_SETTINGS" />
+            </intent-filter>
+            <meta-data
+                android:name="com.android.settings.category"
+                android:value="com.android.settings.category.ia.battery" />
+            <meta-data
+                android:name="com.android.settings.summary"
+                android:resource="@string/powertools_summary" />
+            <meta-data
+                android:name="com.android.settings.summary_uri"
+                android:value="content://org.lineageos.settings.summary/performanceSummary" />
+        </activity>
+
         <!-- Performance Monitor -->
         <activity
             android:name=".perfmon.PerfMonComposeActivity"

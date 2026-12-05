@@ -16,6 +16,7 @@ import android.telecom.TelecomManager
 import androidx.annotation.StringRes
 import androidx.preference.PreferenceManager
 import org.lineageos.settings.R
+import org.lineageos.settings.powertools.PowerToolsUtils
 import org.lineageos.settings.utils.Logging
 import org.lineageos.settings.utils.FileUtils
 import com.android.settingslib.applications.AppUtils.isBrowserApp
@@ -95,11 +96,19 @@ private constructor(
     }
 
     fun setIdleProfile() {
+        if (PowerToolsUtils.isManualPerformanceModeActive()) {
+            Logging.d(TAG, "setIdleProfile skipped: manual Performance Mode active")
+            return
+        }
         Logging.d(TAG, "setIdleProfile")
         FileUtils.writeLine(THERMAL_SCONFIG, ThermalState.DEFAULT.config)
     }
 
     fun setThermalProfile(packageName: String) {
+        if (PowerToolsUtils.isManualPerformanceModeActive()) {
+            Logging.d(TAG, "setThermalProfile skipped: manual Performance Mode active")
+            return
+        }
         if (packageName.isEmpty()) {
             Logging.d(TAG, "setThermalProfile: packageName is empty")
             return

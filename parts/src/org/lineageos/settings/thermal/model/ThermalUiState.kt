@@ -11,9 +11,21 @@ import org.lineageos.settings.thermal.ThermalUtils.ThermalState
 data class ThermalUiState(
     val isLoading: Boolean = false,
     val isEnabled: Boolean = false,
+    val isPerformanceModeActive: Boolean = false,
+    val searchQuery: String = "",
     val apps: List<AppThermalState> = emptyList(),
     val error: String? = null
-)
+) {
+    val filteredApps: List<AppThermalState>
+        get() = if (searchQuery.isBlank()) {
+            apps
+        } else {
+            val q = searchQuery.trim().lowercase()
+            apps.filter {
+                it.label.lowercase().contains(q) || it.packageName.lowercase().contains(q)
+            }
+        }
+}
 
 data class AppThermalState(
     val packageName: String,

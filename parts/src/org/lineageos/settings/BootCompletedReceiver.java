@@ -34,6 +34,7 @@ import android.view.Display.HdrCapabilities;
 
 import org.lineageos.settings.charge.ChargeBoostUtils;
 import org.lineageos.settings.perfmon.PerfMonUtils;
+import org.lineageos.settings.powertools.PowerToolsUtils;
 import org.lineageos.settings.thermal.ThermalUtils;
 
 public class BootCompletedReceiver extends BroadcastReceiver {
@@ -83,6 +84,9 @@ public class BootCompletedReceiver extends BroadcastReceiver {
 
         // Start Performance Monitor Services
         PerfMonUtils.getInstance(context).startServiceIfEnabled();
+
+        // Restore Performance Control configuration if Apply on boot is enabled
+        PowerToolsUtils.applyOnBoot(context);
     }
 
     private void overrideHdrTypes(Context context) {

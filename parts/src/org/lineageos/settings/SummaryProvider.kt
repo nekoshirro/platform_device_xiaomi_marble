@@ -11,6 +11,7 @@ import android.database.Cursor
 import android.net.Uri
 import android.os.Bundle
 import org.lineageos.settings.charge.ChargeBoostUtils
+import org.lineageos.settings.powertools.PowerToolsUtils
 import org.lineageos.settings.saturation.SaturationUtils
 import org.lineageos.settings.thermal.ThermalUtils
 
@@ -37,6 +38,15 @@ class SummaryProvider : ContentProvider() {
                 }
             )
             METHOD_SATURATION -> "${SaturationUtils.get(context)}%"
+            METHOD_PERFORMANCE -> context.getString(
+                if (PowerToolsUtils.isPerformanceModeEnabled(context) ||
+                    PowerToolsUtils.isManualPerformanceModeActive()
+                ) {
+                    R.string.powertools_mode_performance
+                } else {
+                    R.string.powertools_mode_default
+                }
+            )
             else -> return null
         }
         return Bundle().apply { putString(KEY_SUMMARY, summary) }
@@ -62,5 +72,6 @@ class SummaryProvider : ContentProvider() {
         private const val METHOD_THERMAL = "thermalSummary"
         private const val METHOD_SATURATION = "saturationSummary"
         private const val METHOD_CHARGE_BOOST = "chargeBoostSummary"
+        private const val METHOD_PERFORMANCE = "performanceSummary"
     }
 }

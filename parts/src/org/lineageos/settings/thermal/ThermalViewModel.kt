@@ -19,6 +19,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import org.lineageos.settings.powertools.PowerToolsUtils
 import org.lineageos.settings.thermal.model.AppThermalState
 import org.lineageos.settings.thermal.model.ThermalUiState
 import org.lineageos.settings.thermal.ThermalUtils.ThermalState
@@ -71,7 +72,12 @@ class ThermalViewModel(
 
     init {
         // Initialize with current thermal state
-        _uiState.update { it.copy(isEnabled = thermalUtils.enabled) }
+        _uiState.update {
+            it.copy(
+                isEnabled = thermalUtils.enabled,
+                isPerformanceModeActive = PowerToolsUtils.isManualPerformanceModeActive(),
+            )
+        }
         
         // Load apps if thermal is enabled
         if (thermalUtils.enabled) {
@@ -86,6 +92,16 @@ class ThermalViewModel(
             } catch (e: Exception) {
                 Logging.d(TAG, "Failed to register callback: ${e.message}")
             }
+        }
+    }
+
+    fun updateSearchQuery(query: String) {
+        _uiState.update { it.copy(searchQuery = query) }
+    }
+
+    fun refreshPerformanceModeState() {
+        _uiState.update {
+            it.copy(isPerformanceModeActive = PowerToolsUtils.isManualPerformanceModeActive())
         }
     }
 

@@ -42,6 +42,12 @@
     <string name="thermal_video">Video</string>
     <string name="thermal_reset">Reset to defaults</string>
     <string name="thermal_reset_message">Are you sure you want to reset thermal profile for all apps?</string>
+    <string name="thermal_enable_summary">Automatically switch thermal profiles based on the foreground app</string>
+    <string name="thermal_footer_note">Automatically adjusts Xiaomi thermal management profiles per application to balance sustained performance, thermals, and battery efficiency.</string>
+    <string name="thermal_per_app_title">Per-app thermal profiles</string>
+    <string name="thermal_per_app_subtitle">Choose a thermal profile for each installed application</string>
+    <string name="thermal_search_apps">Search apps</string>
+    <string name="thermal_perf_mode_override_notice">Performance Mode is currently active in Performance Control. Per-app thermal switching is paused until Performance Mode is switched back to Default.</string>
 
     <!-- Clear Speaker -->
     <string name="clear_speaker_title">Clear speaker</string>
@@ -97,4 +103,33 @@
     <string name="perfmon_bg_transparency">Background Transparency</string>
     <string name="perfmon_text_size">Text Size</string>
     <string name="perfmon_touch_passthrough">Touch Passthrough</string>
+
+    <!-- Performance Control (PowerTools) -->
+    <string name="powertools_title">Performance Control</string>
+    <string name="powertools_summary">Tune CPU clusters, GPU frequencies, and presets</string>
+    <string name="powertools_presets_title">Presets &amp; Backup</string>
+    <string name="powertools_custom_config">Custom configuration</string>
+    <string name="powertools_reset_all">Reset All</string>
+    <string name="powertools_reset_done">Reset to stock defaults</string>
+    <string name="powertools_import">Import</string>
+    <string name="powertools_export">Export</string>
+    <string name="powertools_save_preset">Save Preset</string>
+    <string name="powertools_delete_preset">Delete preset</string>
+    <string name="powertools_preset_name_hint">Preset name</string>
+    <string name="powertools_apply_on_boot">Apply on boot</string>
+    <string name="powertools_apply_on_boot_summary">Automatically restore the active PowerTools configuration after reboot</string>
+    <string name="powertools_perf_mode_title">Performance Mode</string>
+    <string name="powertools_mode_default">Default</string>
+    <string name="powertools_mode_performance">Performance</string>
+    <string name="powertools_cpu_section">CPU CLUSTER CONTROL</string>
+    <string name="powertools_gpu_section">GPU CONTROL</string>
+    <string name="powertools_gpu_title">Adreno GPU</string>
+    <string name="powertools_min_freq">Minimum Frequency</string>
+    <string name="powertools_max_freq">Maximum Frequency</string>
+    <string name="powertools_governor">Governor</string>
+    <string name="powertools_export_success">Configuration exported</string>
+    <string name="powertools_export_failed">Failed to export configuration</string>
+    <string name="powertools_import_success">Configuration imported and applied</string>
+    <string name="powertools_import_failed">Invalid preset file</string>
+    <string name="powertools_partial_apply">Imported with partial sysfs apply</string>
 </resources>
