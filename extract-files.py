@@ -220,6 +220,10 @@ blob_fixups: blob_fixups_user_type = {
             r'\g<1>0.00075\2',
         )
         .regex_replace(
+            r'<minimumHdrPercentOfScreen>0</minimumHdrPercentOfScreen>',
+            r'<minimumHdrPercentOfScreen>0.2</minimumHdrPercentOfScreen>',
+        )
+        .regex_replace(
             r'(</highBrightnessMode>\n)(    <ambientLightHorizonLong>)',
             r'\1'
             r'    <screenBrightnessRampFastDecrease>0.7047244</screenBrightnessRampFastDecrease>\n'
@@ -233,6 +237,16 @@ blob_fixups: blob_fixups_user_type = {
         .regex_replace(
             r'(<ambientLightHorizonShort>1000</ambientLightHorizonShort>\n)(</displayConfiguration>)',
             r'\1'
+            r'    <ambientBrightnessChangeThresholds>\n'
+            r'        <brighteningThresholds>\n'
+            r'            <minimum>2</minimum>\n'
+            r'        </brighteningThresholds>\n'
+            r'    </ambientBrightnessChangeThresholds>\n'
+            r'    <ambientBrightnessChangeThresholdsIdle>\n'
+            r'        <brighteningThresholds>\n'
+            r'            <minimum>2</minimum>\n'
+            r'        </brighteningThresholds>\n'
+            r'    </ambientBrightnessChangeThresholdsIdle>\n'
             r'    <evenDimmer enabled="true">\n'
             r'        <transitionPoint>0.002</transitionPoint>\n'
             r'        <brightnessMapping>\n'
