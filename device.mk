@@ -266,6 +266,7 @@ PRODUCT_PACKAGES += \
     android.hardware.health-service.qti_recovery
 
 # Offline charger (stock Xiaomi HyperOS animation)
+WITH_CUSTOM_CHARGER := false
 PRODUCT_PACKAGES += \
     marble_charger_animation \
     marble_charger_animation_vendor
