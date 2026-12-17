@@ -39,3 +39,7 @@ TARGET_INCLUDE_BOOT_ANIMATIONS := true
 TARGET_INCLUDE_ACCORD := false
 TARGET_ENABLE_BLUR := true
 TARGET_ENABLE_FP_OVERRIDE := true
+
+# Static overlays
+DEVICE_PACKAGE_OVERLAYS += device/xiaomi/marble/overlay-static
+PRODUCT_ENFORCE_RRO_EXCLUDED_OVERLAYS += device/xiaomi/marble/overlay-static
