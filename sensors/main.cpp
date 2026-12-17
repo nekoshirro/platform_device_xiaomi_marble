@@ -8,12 +8,16 @@
 
 #include <android-base/logging.h>
 #include <android-base/properties.h>
+#include <android/binder_process.h>
 
 #include "SscCalApi.h"
 #include "notifiers/NonUiNotifier.h"
 #include "notifiers/RawLightNotifier.h"
 
 int main() {
+    ABinderProcess_setThreadPoolMaxThreadCount(2);
+    ABinderProcess_startThreadPool();
+
     sp<ISensorManager> manager = ISensorManager::getService();
     if (manager == nullptr) {
         LOG(ERROR) << "failed to get ISensorManager";
@@ -30,10 +34,7 @@ int main() {
         notifier->activate();
     }
 
-    while (true) {
-        // Sleep to keep the notifiers alive
-        std::this_thread::sleep_for(std::chrono::seconds(10));
-    }
+    ABinderProcess_joinThreadPool();
 
     // Should never reach this
     return EXIT_SUCCESS;
