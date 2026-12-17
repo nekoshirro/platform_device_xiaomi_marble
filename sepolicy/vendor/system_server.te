@@ -1,0 +1,2 @@
+# PowerInsightService battery stats
+r_dir_file(system_server, vendor_sysfs_battery_supply)
