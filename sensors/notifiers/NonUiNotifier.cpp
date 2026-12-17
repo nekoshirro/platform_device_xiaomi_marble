@@ -84,6 +84,7 @@ void NonUiNotifier::notify() {
         pollfds[i].events = POLLPRI;
     }
 
+    auto lastWake = std::chrono::steady_clock::time_point::min();
     while (mActive) {
         int rc = poll(pollfds, paths.size(), 500);
         if (rc < 0) {
@@ -113,5 +114,6 @@ void NonUiNotifier::notify() {
                 LOG(DEBUG) << "failed to disable sensor";
             }
         }
+        throttleWakeup(&lastWake, std::chrono::milliseconds(50));
     }
 }
