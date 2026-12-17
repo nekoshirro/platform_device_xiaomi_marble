@@ -392,6 +392,10 @@ PRODUCT_COPY_FILES += \
 # RMNet
 $(call soong_config_set,rmnetctl,old_rmnet_data,true)
 
+# Remove Packages
+PRODUCT_PACKAGES += \
+    RemovePackages
+
 # Sensors
 PRODUCT_PACKAGES += \
     android.hardware.sensors-service.xiaomi-multihal
