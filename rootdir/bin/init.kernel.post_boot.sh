@@ -36,24 +36,23 @@ function configure_zram_parameters() {
 
 	low_ram=`getprop ro.config.low_ram`
 
-	# Zram disk - 75% for Go and < 2GB devices .
-	# For >2GB Non-Go devices, size = 50% of RAM size. Limit the size to 4GB.
-	# And enable lz4 zram compression for Go targets.
+	# Zram disk - 75% for <= 8GB devices, 50% for > 8GB devices. Limit the size to 6GB.
+	# Always use lz4 zram compression to avoid CPU thermal spikes under swap pressure.
 
 	let RamSizeGB="( $MemTotal / 1048576 ) + 1"
 	diskSizeUnit=M
-	if [ $RamSizeGB -le 2 ]; then
+	if [ $RamSizeGB -le 8 ]; then
 		let zRamSizeMB="( $RamSizeGB * 1024 ) * 3 / 4"
 	else
 		let zRamSizeMB="( $RamSizeGB * 1024 ) / 2"
 	fi
 
 	# use MB avoid 32 bit overflow
-	if [ $zRamSizeMB -gt 4096 ]; then
-		let zRamSizeMB=4096
+	if [ $zRamSizeMB -gt 6144 ]; then
+		let zRamSizeMB=6144
 	fi
 
-	if [ "$low_ram" == "true" ]; then
+	if [ -f /sys/block/zram0/comp_algorithm ]; then
 		echo lz4 > /sys/block/zram0/comp_algorithm
 	fi
 
