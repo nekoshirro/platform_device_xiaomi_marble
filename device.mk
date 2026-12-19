@@ -571,3 +571,11 @@ PRODUCT_PACKAGES += \
     firmware_qca6490_image_symlink \
     firmware_qca6490_WCNSS_qcom_cfg.ini_symlink \
     firmware_qca6490_wlan_mac.bin_symlink
+
+# Early ADB debugging for userdebug/eng builds
+ifneq ($(TARGET_BUILD_VARIANT),user)
+WITH_ADB_INSECURE := true
+PRODUCT_BUILD_DEBUG_VENDOR_BOOT_IMAGE := true
+PRODUCT_SYSTEM_EXT_PROPERTIES += \
+    persist.sys.usb.config=adb
+endif
