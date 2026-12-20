@@ -17,9 +17,15 @@ allow hal_camera_default sys_thermal_flash_state:file rw_file_perms;
 r_dir_file(hal_camera_default, mnt_vendor_file)
 r_dir_file(hal_camera_default, camera_persist_file)
 r_dir_file(hal_camera_default, vendor_persist_sensors_file)
+r_dir_file(hal_camera_default, vendor_sysfs_battery_supply)
+r_dir_file(hal_camera_default, vendor_sysfs_kgsl)
+allow hal_camera_default cgroup:file rw_file_perms;
 
 set_prop(hal_camera_default, vendor_camera_p3enable_prop)
 set_prop(hal_camera_default, vendor_camera_sensor_prop)
 
 dontaudit hal_camera graphics_device:dir search;
 dontaudit hal_camera_default default_prop:file read;
+
+# Allow camera HAL to read serial number (Android 17)
+get_prop(hal_camera_default, serialno_prop)
