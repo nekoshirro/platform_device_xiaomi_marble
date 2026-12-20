@@ -1,0 +1,18 @@
+# The audio HAL probes /sys/kernel/debug (an empty sysfs directory when debugfs is not mounted)
+dontaudit hal_audio_default sysfs:dir read;
+dontaudit hal_audio_default debugfs:dir read;
+
+# The camera HAL probes /data/local/tmp and /data at start-up for debug configuration
+dontaudit hal_camera_default { shell_data_file system_data_file }:dir search;
+
+# The audio HAL reads the boot status property on init
+dontaudit hal_audio_default boot_status_prop:file r_file_perms;
+
+# Silence benign rild default_prop probe
+dontaudit rild default_prop:file r_file_perms;
+
+# Silence benign boot-time probes
+dontaudit vendor_location_xtra_daemon vendor_sysfs_soc_sensitive:file r_file_perms;
+dontaudit hal_health_default vendor_soc_name_prop:file r_file_perms;
+dontaudit hal_sensors_default default_prop:file r_file_perms;
+dontaudit hal_nfc_default vendor_default_prop:property_service set;
