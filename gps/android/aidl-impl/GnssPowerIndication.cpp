@@ -22,6 +22,7 @@
 
 #include "GnssPowerIndication.h"
 #include <android/binder_auto_utils.h>
+#include <mutex>
 #include <log_util.h>
 #include <inttypes.h>
 #include "loc_misc_utils.h"

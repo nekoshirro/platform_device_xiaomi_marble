@@ -9,6 +9,7 @@
 #include "SscCalApi.h"
 
 #include <android-base/logging.h>
+#include <mutex>
 #include <dlfcn.h>
 #include <cerrno>
 

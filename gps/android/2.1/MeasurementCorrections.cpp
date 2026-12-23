@@ -30,6 +30,7 @@
 #define LOG_TAG "LocSvc_MeasurementCorrectionsInterface"
 
 #include <log_util.h>
+#include <mutex>
 #include "MeasurementCorrections.h"
 
 namespace android {

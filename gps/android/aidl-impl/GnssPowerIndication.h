@@ -19,6 +19,7 @@
  */
 
 #include <aidl/android/hardware/gnss/BnGnssPowerIndication.h>
+#include <mutex>
 #include <location_interface.h>
 
 namespace android {

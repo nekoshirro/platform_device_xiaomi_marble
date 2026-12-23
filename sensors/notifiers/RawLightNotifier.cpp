@@ -9,6 +9,7 @@
 #include "RawLightNotifier.h"
 
 #include <aidl/vendor/qti/hardware/display/config/BnDisplayConfigCallback.h>
+#include <mutex>
 #include <aidl/vendor/qti/hardware/display/config/DisplayType.h>
 #include <aidl/vendor/qti/hardware/display/config/IDisplayConfig.h>
 #include <aidl/vendor/qti/hardware/display/config/Rect.h>

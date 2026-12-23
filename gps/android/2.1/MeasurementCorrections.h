@@ -31,6 +31,7 @@
 #define ANDROID_HARDWARE_GNSS_V1_1_MeasurementCorrections_H
 
 #include <android/hardware/gnss/measurement_corrections/1.1/IMeasurementCorrections.h>
+#include <mutex>
 #include <android/hardware/gnss/measurement_corrections/1.0/IMeasurementCorrectionsCallback.h>
 #include <hidl/MQDescriptor.h>
 #include <hidl/Status.h>

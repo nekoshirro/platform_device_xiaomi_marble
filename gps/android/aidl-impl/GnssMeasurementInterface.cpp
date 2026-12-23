@@ -56,6 +56,7 @@ IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 #define LOG_TAG "GnssMeasurementInterfaceAidl"
 
 #include <log_util.h>
+#include <mutex>
 #include "GnssMeasurementInterface.h"
 #include <android/binder_auto_utils.h>
 #include <aidl/android/hardware/gnss/BnGnss.h>
