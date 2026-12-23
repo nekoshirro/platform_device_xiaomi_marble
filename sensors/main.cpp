@@ -16,7 +16,7 @@
 
 #include "SscCalApi.h"
 #include "notifiers/NonUiNotifier.h"
-#include "notifiers/RawLightNotifier.h"
+#include "udals/RawLightNotifier.h"
 
 namespace {
 

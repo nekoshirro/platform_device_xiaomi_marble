@@ -22,20 +22,29 @@ cc_binary {
     srcs: [
         "main.cpp",
         "notifiers/NonUiNotifier.cpp",
-        "notifiers/RawLightNotifier.cpp",
         "SensorNotifier.cpp",
+        "udals/CwbClient.cpp",
+        "udals/RawLightNotifier.cpp",
+        "udals/UDalsBleedCompensator.cpp",
         "udals/UDalsStockModel.cpp",
         "utils/SensorNotifierUtils.cpp",
         "utils/SscCalApiWrapper.cpp",
     ],
 
     shared_libs: [
+        "android.frameworks.sensorservice@1.0",
+        "android.hardware.common-V2-ndk",
         "libbase",
+        "libbinder_ndk",
+        "libcutils",
         "libhidlbase",
         "libjsoncpp",
+        "libnativewindow",
         "libutils",
-        "android.frameworks.sensorservice@1.0",
+        "vendor.qti.hardware.display.config-V7-ndk",
     ],
+
+    static_libs: ["libaidlcommonsupport"],
 
     header_libs: [
         "generated_kernel_headers",

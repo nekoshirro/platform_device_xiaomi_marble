@@ -9,9 +9,14 @@
 #include <cstdint>
 #include <mutex>
 
+enum notify_t {
+    BRIGHTNESS = 17,
+    REPORT_VALUE = 201,
+};
+
 struct _oem_msg {
     uint32_t sensorType;
-    uint32_t notifyType;
+    notify_t notifyType;
     float unknown1;
     float unknown2;
     float notifyTypeFloat;
