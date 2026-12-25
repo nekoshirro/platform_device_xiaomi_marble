@@ -124,6 +124,18 @@
                 android:value="content://org.lineageos.settings.summary/chargingSummary" />
         </activity>
 
+        <!-- Per-App Refresh Rate -->
+        <activity
+            android:name=".refreshrate.PerAppRefreshRateActivity"
+            android:label="@string/per_app_rr_title"
+            android:theme="@style/Theme.SubSettingsBase.Expressive"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="org.lineageos.settings.PER_APP_REFRESH_RATE" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
         <service
             android:name=".charge.ChargeBoostService"
             android:exported="false" />
