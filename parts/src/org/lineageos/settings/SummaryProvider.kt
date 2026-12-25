@@ -7,9 +7,12 @@ package org.lineageos.settings
 
 import android.content.ContentProvider
 import android.content.ContentValues
+import android.content.Context
 import android.database.Cursor
 import android.net.Uri
 import android.os.Bundle
+import android.os.UserHandle
+import android.provider.Settings
 import org.lineageos.settings.charge.ChargingUtils
 import org.lineageos.settings.saturation.SaturationUtils
 import org.lineageos.settings.thermal.ThermalUtils
@@ -27,11 +30,27 @@ class SummaryProvider : ContentProvider() {
             METHOD_THERMAL -> context.getString(
                 if (ThermalUtils.getInstance(context).enabled) R.string.tile_on else R.string.tile_off
             )
+            METHOD_REFRESH_RATE -> getRefreshRateSummary(context)
             METHOD_CHARGING -> ChargingUtils.getSummary(context)
             METHOD_SATURATION -> "${SaturationUtils.get(context)}%"
             else -> return null
         }
         return Bundle().apply { putString(KEY_SUMMARY, summary) }
+    }
+
+    private fun getRefreshRateSummary(context: Context): String {
+        val raw = Settings.System.getStringForUser(
+            context.contentResolver, "per_app_refresh_rate", UserHandle.USER_CURRENT
+        ).orEmpty()
+        val count = raw.split(",").count { entry ->
+            val idx = entry.indexOf('=')
+            idx > 0 && idx < entry.length - 1 && (entry.substring(idx + 1).trim().toIntOrNull() ?: 0) > 0
+        }
+        return when (count) {
+            0 -> context.getString(R.string.per_app_rr_default)
+            1 -> context.getString(R.string.per_app_rr_summary_one)
+            else -> context.getString(R.string.per_app_rr_summary_many, count)
+        }
     }
 
     override fun query(
@@ -52,6 +71,7 @@ class SummaryProvider : ContentProvider() {
     companion object {
         private const val KEY_SUMMARY = "com.android.settings.summary"
         private const val METHOD_THERMAL = "thermalSummary"
+        private const val METHOD_REFRESH_RATE = "refreshRateSummary"
         private const val METHOD_SATURATION = "saturationSummary"
         private const val METHOD_CHARGING = "chargingSummary"
     }
