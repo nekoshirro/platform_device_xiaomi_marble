@@ -30,7 +30,18 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowRight
 import androidx.compose.material.icons.rounded.Check
+import android.graphics.drawable.Drawable
+import android.view.SoundEffectConstants
+import android.widget.ImageView
 import androidx.compose.material.icons.rounded.Close
+import androidx.compose.material.icons.rounded.Search
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.TextField
+import androidx.compose.material3.TextFieldDefaults
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.viewinterop.AndroidView
+import org.lineageos.settings.R
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ButtonColors
 import androidx.compose.material3.ButtonDefaults
@@ -728,5 +739,75 @@ fun ExpressiveConfirmDialog(
             ) { Text(confirmText) }
         },
         dismissButton = { ExpressiveTextButton(onClick = onDismiss) { Text(dismissText) } },
+    )
+}
+
+/** Plays the standard platform click sound effect from a Composable. */
+@Composable
+fun rememberClickSound(): () -> Unit {
+    val view = LocalView.current
+    return remember(view) { { view.playSoundEffect(SoundEffectConstants.CLICK) } }
+}
+
+/** Centred loading indicator for async app lists. */
+@Composable
+fun ExpressiveLoadingBox(modifier: Modifier = Modifier) {
+    Box(
+        modifier = modifier
+            .fillMaxWidth()
+            .padding(vertical = 48.dp),
+        contentAlignment = Alignment.Center,
+    ) {
+        CircularProgressIndicator()
+    }
+}
+
+/** Pill-shaped search field for app lists, matching Evolver. */
+@Composable
+fun ExpressiveSearchField(
+    query: String,
+    onQueryChange: (String) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val container = MaterialTheme.colorScheme.surfaceBright
+    TextField(
+        value = query,
+        onValueChange = onQueryChange,
+        modifier = modifier.fillMaxWidth(),
+        placeholder = { Text(stringResource(R.string.search_apps)) },
+        leadingIcon = { Icon(Icons.Rounded.Search, contentDescription = null) },
+        trailingIcon = {
+            if (query.isNotEmpty()) {
+                IconButton(onClick = { onQueryChange("") }) {
+                    Icon(
+                        imageVector = Icons.Rounded.Close,
+                        contentDescription = stringResource(R.string.clear_search),
+                    )
+                }
+            }
+        },
+        singleLine = true,
+        shape = SettingsShape.CornerFull,
+        colors = TextFieldDefaults.colors(
+            focusedContainerColor = container,
+            unfocusedContainerColor = container,
+            focusedIndicatorColor = Color.Transparent,
+            unfocusedIndicatorColor = Color.Transparent,
+        ),
+    )
+}
+
+/** Leading app icon for app lists. */
+@Composable
+fun ExpressiveAppIcon(icon: Drawable, modifier: Modifier = Modifier) {
+    AndroidView(
+        factory = { context ->
+            ImageView(context).apply {
+                scaleType = ImageView.ScaleType.FIT_CENTER
+                setImageDrawable(icon)
+            }
+        },
+        update = { it.setImageDrawable(icon) },
+        modifier = modifier.size(40.dp),
     )
 }
