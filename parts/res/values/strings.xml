@@ -80,7 +80,7 @@
     <string name="charging_unsupported">Not supported on this device</string>
     <string name="charging_limit_category">Protection</string>
     <string name="charging_limit_title">Charging limit</string>
-    <string name="charging_limit_summary">Stop charging at the limit. Same setting as Limit charging in Charging control.</string>
+    <string name="charging_limit_summary">Stop charging when the battery reaches the limit.</string>
     <string name="charging_limit_level_title">Limit</string>
     <string name="charging_limit_value">Stops at %1$d%%</string>
     <string name="charging_heat_title">Pause when hot</string>
