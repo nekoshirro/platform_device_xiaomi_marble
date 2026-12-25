@@ -101,7 +101,7 @@ object ChargeBoostUtils {
     }
 
     fun startService(context: Context) {
-        if (isSupported()) {
+        if (isSupported() || ChargingUtils.isHeatPauseSupported()) {
             context.startService(Intent(context, ChargeBoostService::class.java))
         }
     }

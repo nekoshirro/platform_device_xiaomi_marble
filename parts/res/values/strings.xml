@@ -74,31 +74,38 @@
           tap to set</string>
     <string name="custom_seekbar_default_value_is_set">Default value is set</string>
 
+    <!-- Charging -->
+    <string name="charging_title">Charging</string>
+    <string name="charging_summary">Charging limit, heat pause, Charge Boost and battery details</string>
+    <string name="charging_unsupported">Not supported on this device</string>
+    <string name="charging_limit_category">Protection</string>
+    <string name="charging_limit_title">Charging limit</string>
+    <string name="charging_limit_summary">Stop charging at the limit. Same setting as Limit charging in Charging control.</string>
+    <string name="charging_limit_level_title">Limit</string>
+    <string name="charging_limit_value">Stops at %1$d%%</string>
+    <string name="charging_heat_title">Pause when hot</string>
+    <string name="charging_heat_summary">Stop charging when the battery reaches 43°C, and continue below 40°C</string>
+    <string name="charging_battery_category">Battery now</string>
+    <string name="charging_status_title">Status</string>
+    <string name="charging_status_unplugged">On battery</string>
+    <string name="charging_status_full">Full</string>
+    <string name="charging_status_charging">Charging</string>
+    <string name="charging_status_paused">Not charging</string>
+    <string name="charging_status_heat_paused">Paused (hot)</string>
+    <string name="charging_power_title">Battery power</string>
+    <string name="charging_power_value">%1$.1f W</string>
+    <string name="charging_current_title">Current</string>
+    <string name="charging_current_value">%1$.2f A</string>
+    <string name="charging_voltage_title">Voltage</string>
+    <string name="charging_voltage_value">%1$.2f V</string>
+    <string name="charging_temperature_title">Temperature</string>
+    <string name="charging_temperature_value">%1$.1f°C</string>
+    <string name="charging_footer">Stopping at a lower charge limit and pausing when the battery gets hot help reduce heat and long-term battery wear.</string>
+
     <!-- Charge Boost -->
     <string name="charge_boost_title">Charge Boost</string>
-    <string name="charge_boost_summary">Faster wired charging</string>
-    <string name="charge_boost_switch_summary">Use the same wired fast charge boost as HyperOS</string>
-    <string name="charge_boost_unsupported">Not supported on this device</string>
+    <string name="charge_boost_switch_summary">Keep charging fast while the screen is on. Pauses above 42°C and resumes below 40°C, and needs a charger with Xiaomi fast charging.</string>
     <string name="charge_boost_force_auth_title">Force charger authentication</string>
     <string name="charge_boost_force_auth_summary">Experimental. Marks the charger as verified when a genuine Xiaomi charger never reaches its fast mode. Leave off unless charging stays slow.</string>
-    <string name="charge_boost_footer">The phone can get warmer while charging, so the boost pauses above 42°C and resumes below 40°C. The charger must support Xiaomi fast charging, and speed is capped at the phone\'s hardware limit.</string>
 
-    <!-- Performance Monitor -->
-    <string name="perfmon_title">Performance Monitor</string>
-    <string name="perfmon_summary">Display real-time hardware metrics on screen</string>
-    <string name="perfmon_enable">Enable Performance Monitor</string>
-    <string name="perfmon_appearance">Appearance</string>
-    <string name="perfmon_metrics">Metrics Display</string>
-    <string name="perfmon_show_fps">Show FPS</string>
-    <string name="perfmon_show_cpu">Show CPU Usage</string>
-    <string name="perfmon_show_cpu_temp">Show CPU Temp</string>
-    <string name="perfmon_show_cpu_clusters">Expand CPU Clusters (Freqs)</string>
-    <string name="perfmon_show_gpu">Show GPU Usage</string>
-    <string name="perfmon_show_gpu_temp">Show GPU Temp</string>
-    <string name="perfmon_show_gpu_speed">Show GPU Speed</string>
-    <string name="perfmon_show_ram">Show RAM Usage</string>
-    <string name="perfmon_compact_mode">Compact Mode</string>
-    <string name="perfmon_bg_transparency">Background Transparency</string>
-    <string name="perfmon_text_size">Text Size</string>
-    <string name="perfmon_touch_passthrough">Touch Passthrough</string>
 </resources>
