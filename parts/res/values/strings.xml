@@ -110,6 +110,9 @@
 
     <!-- Per-App Refresh Rate -->
     <string name="per_app_rr_title">Per-app refresh rate</string>
+    <string name="per_app_rr_summary">Per-app refresh rate configuration</string>
+    <string name="per_app_rr_summary_one">1 app configured</string>
+    <string name="per_app_rr_summary_many">%1$d apps configured</string>
     <string name="per_app_rr_choose">Choose a refresh rate</string>
     <string name="per_app_rr_default">Default</string>
     <string name="per_app_rr_hz">%1$d Hz</string>
