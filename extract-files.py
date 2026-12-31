@@ -159,7 +159,8 @@ blob_fixups: blob_fixups_user_type = {
             r'\1<Include href="media_codecs_dolby_audio.xml" />\1<Include href="media_codecs_dolby_vision.xml" />\1<Include href="media_codecs_c2_audio.xml" />',
         ),
     'vendor/etc/media_ukee/video_system_specs.json': blob_fixup()
-        .regex_replace('.*"libqc2vppfilter.so"\n', ''),
+        .regex_replace('.*"libqc2vppfilter.so"\n', '')
+        .regex_replace(r'("enc_linear_color_format":\s*)0\b', r'\g<1>3'),
     (
         'vendor/etc/camera/marble_enhance_motiontuning.xml',
         'vendor/etc/camera/marble_motiontuning.xml',
