@@ -21,3 +21,4 @@ BUILD_FINGERPRINT := Redmi/marble/marble:15/AQ3A.250226.002/OS3.0.5.0.VMRCNXM:us
 
 PRODUCT_GMS_CLIENTID_BASE := android-xiaomi
 SHINKAI_MAINTAINER := Hafidz_Muzakky
+SHINKAI_MAINTAINER_URL := https://github.com/nekoshirro
