@@ -84,7 +84,6 @@ void NonUiNotifier::notify() {
         pollfds[i].events = POLLPRI;
     }
 
-    int lastEnabled = -1;
     auto lastWake = std::chrono::steady_clock::time_point::min();
     while (mActive) {
         int rc = poll(pollfds, paths.size(), 500);
@@ -100,11 +99,6 @@ void NonUiNotifier::notify() {
         for (size_t i = 0; i < paths.size(); ++i) {
             enabled |= readBool(pollfds[i].fd);
         }
-        throttleWakeup(&lastWake, std::chrono::milliseconds(50));
-        if (static_cast<int>(enabled) == lastEnabled) {
-            continue;
-        }
-        lastEnabled = enabled;
         if (enabled) {
             res = mQueue->enableSensor(mSensorHandle, 20000 /* sample period */, 0 /* latency */);
             if (res != Result::OK) {
@@ -116,5 +110,6 @@ void NonUiNotifier::notify() {
                 LOG(DEBUG) << "failed to disable sensor";
             }
         }
+        throttleWakeup(&lastWake, std::chrono::milliseconds(50));
     }
 }
