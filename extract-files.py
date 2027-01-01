@@ -262,10 +262,10 @@ blob_fixups: blob_fixups_user_type = {
             'FC 03 1F 2A 15 00 00 14 B9 13 40 F9',
         ),
     'vendor/lib64/libmialgo_ai_vision.so': blob_fixup()
-        # Force QNN GPU runtime; DSP unsignedPD fails under signed HAL PD
+        # Force CPU runtime; DSP unsignedPD fails under signed HAL PD and QNN GPU corrupts front mask
         .sig_replace(
             'E0 C3 01 91 E1 03 19 2A 3F C8 FF 97',
-            'E0 C3 01 91 21 00 80 52 3F C8 FF 97',
+            'E0 C3 01 91 E1 03 1F 2A 3F C8 FF 97',
         ),
     'vendor/lib64/libqcodec2_core.so': blob_fixup()
         .replace_needed(
