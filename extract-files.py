@@ -214,6 +214,59 @@ blob_fixups: blob_fixups_user_type = {
         rb'\[%s\] openat: %s xiaomi_sysfs_fd,failed:\[fingerdown\]',
         b'[%s] openat: xiaomi_sysfs_fd,failed:[fingerdown]\x00\x00\x00',
     ),
+    'vendor/lib64/libarcsoft_dualcam_refocus_image.so': blob_fixup()
+        # Skip invalid face rects before Mat::create with negative dims
+        .sig_replace(
+            '09 00 00 14 48 00 80 52 FF 2B 00 F9 F5 03 1F AA',
+            '09 00 00 14 F9 27 40 F9 9E FF FF 17 F5 03 1F AA',
+        )
+        .sig_replace(
+            '27 00 00 14 49 00 80 52 E9 FB 00 F9 E9 BB 40 B9',
+            '27 00 00 14 F9 27 40 F9 98 FF FF 17 E9 BB 40 B9',
+        )
+        # Bail out early on invalid crop/stride instead of passing NULL src
+        .sig_replace(
+            'E2 03 1F AA 03 00 00 14 E1 03 0A 2A',
+            'E2 03 1F AA 7C 00 00 14 E1 03 0A 2A',
+        )
+        .sig_replace(
+            'E5 03 1F 2A 15 00 00 14 E6 03 1F 2A',
+            'E5 03 1F 2A 6E 00 00 14 E6 03 1F 2A',
+        )
+        .sig_replace(
+            'E5 03 06 2A 2C 01 00 54 E0 09 2C 9B',
+            'E5 03 06 2A 4C 0C 00 54 E0 09 2C 9B',
+        )
+        .sig_replace(
+            'E4 03 06 2A E5 03 06 2A AF 1B 40 B9',
+            'E4 03 06 2A 5A 00 00 14 AF 1B 40 B9',
+        )
+        .sig_replace(
+            'EA 03 1F 2A 02 00 00 14 E8 03 00 2A',
+            'EA 03 1F 2A 50 00 00 14 E8 03 00 2A',
+        )
+        .sig_replace(
+            'F8 03 15 2A EC 00 00 54 09 25 2C 9B',
+            'F8 03 15 2A 0C 07 00 54 09 25 2C 9B',
+        )
+        .sig_replace(
+            'E9 03 1F 2A EA 03 1F 2A 6B 7B 1F 53',
+            'E9 03 1F 2A 29 00 00 14 6B 7B 1F 53',
+        )
+        .sig_replace(
+            '11 00 00 14 F7 03 15 2A F8 03 15 2A',
+            '11 00 00 14 24 00 00 14 F8 03 15 2A',
+        )
+        .sig_replace(
+            'FC 03 1F 2A 02 00 00 14 B9 13 40 F9',
+            'FC 03 1F 2A 15 00 00 14 B9 13 40 F9',
+        ),
+    'vendor/lib64/libmialgo_ai_vision.so': blob_fixup()
+        # Force QNN GPU runtime; DSP unsignedPD fails under signed HAL PD
+        .sig_replace(
+            'E0 C3 01 91 E1 03 19 2A 3F C8 FF 97',
+            'E0 C3 01 91 21 00 80 52 3F C8 FF 97',
+        ),
     'vendor/lib64/libqcodec2_core.so': blob_fixup()
         .replace_needed(
             'android.hardware.graphics.common-V5-ndk.so',
