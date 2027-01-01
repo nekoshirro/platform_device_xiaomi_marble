@@ -246,11 +246,11 @@ blob_fixups: blob_fixups_user_type = {
             'FC 03 1F 2A 02 00 00 14 B9 13 40 F9',
             'FC 03 1F 2A 15 00 00 14 B9 13 40 F9',
         ),
-    'vendor/lib64/libmialgo_ai_vision.so': blob_fixup()
-        # Force CPU runtime; DSP unsignedPD fails under signed HAL PD and QNN GPU corrupts front mask
+    'vendor/lib64/libSnpeHtpV69Stub.so': blob_fixup()
+        # Skip createUnsignedPD so signed libSnpeHtpV69Skel.so shares the HAL signed CDSP PD
         .sig_replace(
-            'E0 C3 01 91 E1 03 19 2A 3F C8 FF 97',
-            'E0 C3 01 91 E1 03 1F 2A 3F C8 FF 97',
+            'CB 04 00 34 A8 01 00 90 00 8D 44 FD',
+            '1F 20 03 D5 A8 01 00 90 00 8D 44 FD',
         ),
     'vendor/lib64/libqcodec2_core.so': blob_fixup()
         .replace_needed(
