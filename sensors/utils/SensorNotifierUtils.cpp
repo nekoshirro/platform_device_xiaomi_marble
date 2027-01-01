@@ -12,7 +12,6 @@
 #include <unistd.h>
 
 #include <cstdlib>
-#include <thread>
 
 bool readBool(int fd) {
     char c;
@@ -50,13 +49,4 @@ bool readInt(int fd, int* value) {
 
     *value = atoi(buf);
     return true;
-}
-
-void throttleWakeup(std::chrono::steady_clock::time_point* last,
-                    std::chrono::milliseconds minInterval) {
-    const auto next = *last + minInterval;
-    if (std::chrono::steady_clock::now() < next) {
-        std::this_thread::sleep_until(next);
-    }
-    *last = std::chrono::steady_clock::now();
 }
