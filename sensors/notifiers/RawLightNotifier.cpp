@@ -85,21 +85,18 @@ void RawLightNotifier::notify() {
     };
 
     while (mActive) {
-        if (powerStatePoll.revents & (POLLERR | POLLPRI)) {
-            int value;
-            if (readInt(fd.get(), &value)) {
-                if (value == kPanelPowerOn) {
-                    res = mQueue->enableSensor(mSensorHandle,
-                                               20000 /* sample period */,
-                                               0 /* latency */);
-                    if (res != Result::OK) {
-                        LOG(ERROR) << "failed to enable sensor";
-                    }
-                } else {
-                    res = mQueue->disableSensor(mSensorHandle);
-                    if (res != Result::OK) {
-                        LOG(ERROR) << "failed to disable sensor";
-                    }
+        int value;
+        if (readInt(fd.get(), &value)) {
+            if (value == kPanelPowerOn) {
+                res = mQueue->enableSensor(mSensorHandle, 20000 /* sample period */,
+                                           0 /* latency */);
+                if (res != Result::OK) {
+                    LOG(ERROR) << "failed to enable sensor";
+                }
+            } else {
+                res = mQueue->disableSensor(mSensorHandle);
+                if (res != Result::OK) {
+                    LOG(ERROR) << "failed to disable sensor";
                 }
             }
         }
